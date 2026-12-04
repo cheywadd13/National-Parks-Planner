@@ -15,8 +15,13 @@ def unique_rows(frame, keys):
 
 
 def numeric(series, field):
-    values = pd.to_numeric(series.astype("string").str.replace(",", "", regex=False).str.strip(),
-                           errors="coerce")
+    # Preserve already parsed binary floats; converting them to text and parsing
+    # again can change the last bit and falsely flag an idempotent load conflict.
+    if pd.api.types.is_numeric_dtype(series.dtype):
+        values = pd.to_numeric(series, errors="coerce")
+    else:
+        values = pd.to_numeric(series.astype("string").str.replace(",", "", regex=False).str.strip(),
+                               errors="coerce")
     if values.isna().any() or not np.isfinite(values.astype(float)).all():
         raise ValueError(f"Missing or non-finite {field}")
     return values

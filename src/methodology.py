@@ -40,7 +40,10 @@ SEKI component codes. Weather comes from the
 The project averages daily mean temperature and sums daily precipitation and snowfall
 to monthly totals at the stored park coordinates. The source project targets 2005–2025.
 
-The app queries the three PostgreSQL tables in a single read-only snapshot. It
+The app reads the parks compatibility view and two monthly PostgreSQL fact tables
+in a single read-only snapshot. The normalized serving model stores park entities,
+states and atomic park-state memberships separately. The view rebuilds the state
+display list without duplicating stored memberships. The app
 joins monthly records by park code, year, and month. Exact duplicate rows are
 collapsed and conflicting keys trigger a data error. Missing, non-finite, and
 negative precipitation, snow, or visit values are excluded from the applicable

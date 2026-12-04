@@ -1,12 +1,20 @@
 erDiagram
-    PARKS ||--o{ VISITATION : records
-    PARKS ||--o{ WEATHER : models
-    PARKS {
+    PARKS_ENTITY ||--|{ PARK_STATE : spans
+    STATES ||--o{ PARK_STATE : contains
+    PARKS_ENTITY ||--o{ VISITATION : records
+    PARKS_ENTITY ||--o{ WEATHER : models
+    PARKS_ENTITY {
         varchar park_code PK
         text park_name
-        varchar state "comma-separated memberships"
         float8 latitude
         float8 longitude
+    }
+    STATES {
+        varchar state_code PK
+    }
+    PARK_STATE {
+        varchar park_code PK,FK
+        varchar state_code PK,FK
     }
     VISITATION {
         varchar park_code PK,FK

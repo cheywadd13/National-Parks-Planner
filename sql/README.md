@@ -19,6 +19,12 @@ parameters. Example settings are recorded in reports/query_parameters.json.
 
 ## Interpretation and denominator choices
 
+`10_monthly_dashboard.sql` powers the Data & methods live SQL panel. It binds
+park_code/start_year/end_year, groups each fact separately, joins twelve calendar
+months, and calculates means, independent support counts and percent of peak mean
+visitation using a window aggregate. Its live parity test passed December 4 after Supabase connectivity was restored;
+the browser also displayed twelve live SQL result rows.
+
 Least-crowded medians use all valid visitation rows independently of weather.
 Suitability uses only months with all four inputs and a minimum count of paired
 years. These queries can rank different samples when weather is absent.

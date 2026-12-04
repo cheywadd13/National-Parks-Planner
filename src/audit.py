@@ -20,21 +20,21 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = {
     "columns": """SELECT table_name,column_name,data_type,is_nullable,column_default
       FROM information_schema.columns WHERE table_schema='public'
-      AND table_name IN ('parks','visitation','weather') ORDER BY table_name,ordinal_position""",
+      AND table_name IN ('parks','parks_entity','park_state','states','visitation','weather') ORDER BY table_name,ordinal_position""",
     "constraints": """SELECT c.relname AS table_name,k.conname,k.contype,k.convalidated,
       pg_get_constraintdef(k.oid) AS definition FROM pg_constraint k
       JOIN pg_class c ON c.oid=k.conrelid JOIN pg_namespace n ON n.oid=c.relnamespace
-      WHERE n.nspname='public' AND c.relname IN ('parks','visitation','weather')
+      WHERE n.nspname='public' AND c.relname IN ('parks','parks_entity','park_state','states','visitation','weather')
       ORDER BY c.relname,k.conname""",
     "indexes": """SELECT tablename,indexname,indexdef FROM pg_indexes WHERE schemaname='public'
-      AND tablename IN ('parks','visitation','weather') ORDER BY tablename,indexname""",
+      AND tablename IN ('parks','parks_entity','park_state','states','visitation','weather') ORDER BY tablename,indexname""",
     "access": """SELECT c.relname AS table_name,c.relrowsecurity AS rls_enabled,
       has_table_privilege(c.oid,'SELECT') AS can_select,
       has_table_privilege(c.oid,'INSERT') AS can_insert,
       has_table_privilege(c.oid,'UPDATE') AS can_update,
       has_table_privilege(c.oid,'DELETE') AS can_delete FROM pg_class c
       JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public'
-      AND c.relname IN ('parks','visitation','weather') ORDER BY c.relname""",
+      AND c.relname IN ('parks','parks_entity','park_state','states','visitation','weather') ORDER BY c.relname""",
     "session": """SELECT current_setting('server_version') AS postgres_version,
       current_setting('transaction_read_only') AS transaction_read_only,
       current_setting('transaction_isolation') AS isolation,transaction_timestamp() AS snapshot_utc""",
@@ -73,6 +73,20 @@ def run_audit(source_directory, output_directory, dsn):
             for name, query in CATALOG.items():
                 catalog[name] = query_frame(cursor, query).to_dict("records")
             for path in sorted((ROOT / "sql").glob("[0-9][0-9]_*.sql")):
+                # 09 is a multi-result catalog script, not one analytical query.
+                # Execute its fixed statements without bound parameters so LIKE
+                # wildcards are not parsed as psycopg placeholders.
+                if path.stem == "09_trail_coverage_audit":
+                    cursor.execute(path.read_text(encoding="utf-8"))
+                    part = 1
+                    while True:
+                        if cursor.description:
+                            pd.DataFrame(cursor.fetchall(), columns=[c.name for c in cursor.description]).to_csv(
+                                output / f"{path.stem}_{part}.csv", index=False)
+                        if not cursor.nextset():
+                            break
+                        part += 1
+                    continue
                 query = path.read_text(encoding="utf-8")
                 result = query_frame(cursor, query, parameters)
                 result.to_csv(output / f"{path.stem}.csv", index=False)

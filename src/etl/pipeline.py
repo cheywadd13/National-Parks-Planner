@@ -46,11 +46,11 @@ def stage(metadata_path, visitation_path, weather_path, output_directory):
     encoded = {f"{name}_supabase.csv": frame[COLUMNS[name]].to_csv(index=False, lineterminator="\n").encode()
                for name, frame in frames.items()}
     identity_content = b"".join(name.encode() + data for name, data in sorted(encoded.items()))
-    identity_content += json.dumps(provenance, sort_keys=True).encode() + b"transform-v2"
+    identity_content += json.dumps(provenance, sort_keys=True).encode() + b"transform-v3"
     identity = sha256(identity_content).hexdigest()
     destination = directory / identity
     destination.mkdir(parents=True, exist_ok=True)
-    manifest = {"transformation_version": 2, "run_id": identity, "source_files": provenance,
+    manifest = {"transformation_version": 3, "run_id": identity, "source_files": provenance,
                 "rows": {name: len(frame) for name, frame in frames.items()},
                 "outputs": {name: sha256(data).hexdigest() for name, data in encoded.items()},
                 "seki": "SEQU + KICA visitation; weather retained at one point",

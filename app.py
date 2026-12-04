@@ -17,6 +17,7 @@ from src.eda import diagnostics, findings
 from src.recommendations import suitability, normalize_weights, discovery_candidates, convert_temperature
 from src.analytics import METRICS, associations, monthly_profile
 from src.database import VISITS, read_csv_directory, read_postgres, prepare
+from src.database_insights import render_database_insights
 from src.methodology import METHOD, SCORING, SEKI
 from src.visualizations import LABELS, VIEWS, monthly_chart, park_map, rank_chart, style
 
@@ -77,7 +78,16 @@ except ValueError as error:
     st.stop()
 except Exception as error:
     logging.getLogger(__name__).warning("Data load failed (%s)", type(error).__name__)
-    st.error(f"Could not load the data ({type(error).__name__}). Check the connection or CSV directory.")
+    st.error(f"Could not load the data ({type(error).__name__}).")
+    if directory:
+        st.info("Check PARKS_CSV_DIR and the three source exports. Local exports do not demonstrate live SQL.")
+    else:
+        st.info("Check that your Supabase project is active (restore it if paused), then verify DATABASE_URL "
+                "against its current PostgreSQL connection settings. Keep credentials in environment variables "
+                "or .streamlit/secrets.toml. This app does not silently fall back to CSV files.")
+    if st.button("Retry database connection"):
+        load_data.clear()
+        st.rerun()
     st.stop()
 if parks.empty or history.empty:
     st.info("No park history is available in this source.")
@@ -396,6 +406,7 @@ else:
                                 color_discrete_sequence=["#24694f"])), width="stretch")
     st.subheader("Seasonality and weather associations")
     code = st.selectbox("Park for exploratory analysis", parks["park_code"].tolist(), format_func=label)
+    render_database_insights(dsn, code, years)
     seki_note([code])
     rows = window.loc[window["park_code"].eq(code)]
     st.subheader("What the selected data shows")
