@@ -1,7 +1,7 @@
 # Database final narrated walkthrough
 
 - Video: FinalProjDB4DSWaddell_Walkthrough.mp4
-- Duration: approximately 9 minutes 33 seconds; H.264 / AAC; 1920 × 1080
+- Duration: approximately 8 minutes 39 seconds; H.264 / AAC; 1920 × 1080
 - Captions: Database_Walkthrough_Captions.srt (approximate timing; review before use)
 - Editable chapter narration: Database_Walkthrough_Narration.json
 
@@ -9,8 +9,8 @@ This is an explicitly labeled narrated walkthrough of verified evidence, not a
 continuous screen recording. It uses actual Streamlit screenshots, the final
 ERD, and charts computed from the retained post-verification Supabase snapshot
 and SQL suitability export. Statistics trace to reports/final_release/.
-No keys, credentials or key-setup fields appear. Synthetic voice: Microsoft Zira
-Desktop. AI-assisted development and presentation preparation are disclosed.
+No keys, credentials or key-setup fields appear. AI voice: OpenAI gpt-4o-mini-tts, Cedar, with original Australian male
+delivery. AI-assisted development and presentation preparation are disclosed.
 
 Sources: NPS park metadata and Visitor Use Statistics (https://irma.nps.gov/Stats/),
 Open-Meteo archive (https://open-meteo.com/en/docs/historical-weather-api), and

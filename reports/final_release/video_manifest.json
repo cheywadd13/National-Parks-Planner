@@ -1,14 +1,19 @@
 {
-  "seconds": 572.1930612244898,
+  "seconds": 518.35,
   "chapters": 12,
   "width": 1920,
   "height": 1080,
   "fps": 2,
-  "narration": "Microsoft Zira Desktop synthetic voice",
+  "narration": "OpenAI gpt-4o-mini-tts / Cedar; original Australian male delivery",
   "format": "H.264 video + AAC audio",
   "continuous_live_recording": false,
   "source": "verified app screenshots, retained live SQL outputs and final project evidence",
   "caption_timing": "Approximate word-block timing; review before use",
-  "bytes": 6563283,
-  "encoded_seconds": 572.85
+  "bytes": 6944380,
+  "encoded_seconds": 519.39,
+  "full_decode_passed": true,
+  "audio_check": [
+    "[Parsed_volumedetect_0 @ 000001d7a61e3840] mean_volume: -21.9 dB",
+    "[Parsed_volumedetect_0 @ 000001d7a61e3840] max_volume: -2.3 dB"
+  ]
 }

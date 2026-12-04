@@ -20,7 +20,7 @@ Final evidence supersedes the retained November snapshot documents.
 | 5% | Five-database comparison assignment | Separate student submission | Student reports already submitted; Canvas not independently verified |
 | 5% | Written explanation and alternatives | FinalProjDB4DSWaddell.md/.pdf; schema/ETL/SQL docs | Final report includes architecture, methodology, findings and limitations |
 | Submission | One final project URL by December 11 | SUBMISSION.md; README; repository | Final release prepared locally; upload requires final owner approval |
-| Presentation | Video URL by December 8 for chosen video route | database_video_script.md | Narrated 9:33 evidence walkthrough and script prepared; review, link access and Canvas submission remain student actions |
+| Presentation | Video URL by December 8 for chosen video route | database_video_script.md | Narrated 8:39 evidence walkthrough and script prepared; review, link access and Canvas submission remain student actions |
 | Administration | Earlier milestones/check-ins/group acknowledgment | Course portal | Student reports earlier assignments submitted; not verified here |
 
 ## Verification boundary

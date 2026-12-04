@@ -1,0 +1,107 @@
+{
+  "chapters": 12,
+  "model": "gpt-4o-mini-tts",
+  "voice": "cedar",
+  "delivery": "Original Australian male; no impersonation",
+  "chapters_with_request_ids": 11,
+  "chapter_1_recovered_from_saved_audio": true,
+  "new_api_calls_for_encoding_fix": 0,
+  "receipts": [
+    {
+      "signature": "a4a841832f2422302999f252842dca6e10e827c717aba6af76ed72cf2cdbbef8",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 34.7,
+      "recovered_from_saved_response": true,
+      "additional_api_calls": 0
+    },
+    {
+      "signature": "b34d1cddde554d0c1928d86ef6fb2459440c768fca5a21fa2aa3db3bdd0a06cc",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 43.25,
+      "request_id": "req_1c26d2893d2b4b2a9a143a1e16b53f39",
+      "http_status": 200
+    },
+    {
+      "signature": "5ad93e5b3c54cf1b338586a9ab7a571e5f6e16e8207fe0b1b21009abb829d16f",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 45.4,
+      "request_id": "req_b40fe8c542f6470eb9c30995b0b59704",
+      "http_status": 200
+    },
+    {
+      "signature": "b0c9a533d4026e76d5ea38374512428bc11582caef385e7fce9aa31934d2f8f8",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 37.9,
+      "request_id": "req_7f7a4846baba486698838ecd1c046580",
+      "http_status": 200
+    },
+    {
+      "signature": "98c9dfa700b2dc51364966b77b4c1ccf587cb0c3e02809f77d03c309cdae3060",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 42.85,
+      "request_id": "req_9f231016972c4f17943c316088979a91",
+      "http_status": 200
+    },
+    {
+      "signature": "7acf268a7e2a419db136fd12261aa9c12566d71cb2f29cff91f9e2201b50fff6",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 37.35,
+      "request_id": "req_3c767fbe863d452b9dded19a0d91abee",
+      "http_status": 200
+    },
+    {
+      "signature": "3731090bbbaf5712da21662b414648044d9f8a36ab275d5607adc4833414eee3",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 45.15,
+      "request_id": "req_212d6b24ccef46529713437413dd2b85",
+      "http_status": 200
+    },
+    {
+      "signature": "abe4054903fb9f121e7609952dd04c0fb933b85e73e914678bc4d50b34c0e2ad",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 37.15,
+      "request_id": "req_74a50eff070c46cbacc279431433b8a3",
+      "http_status": 200
+    },
+    {
+      "signature": "df691d7ae336164cbbba9981d06542a0d3b9b3f76209cbbf3a7c7fb94b2e1c68",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 37.75,
+      "request_id": "req_052565a0c309451f83be5770950edda0",
+      "http_status": 200
+    },
+    {
+      "signature": "49ca68a5d65b3ef093d953a5b15689554907cfbf99e3752a896cf75551808b55",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 44.1,
+      "request_id": "req_66d34dd038574e95a4b22702ffb75d4b",
+      "http_status": 200
+    },
+    {
+      "signature": "bd67b48467c9aaa84859af78a5747cb190b6c1c9333923117fc11f6e1fffc565",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 45.1,
+      "request_id": "req_972ea49fc91c4d00970155980ae9654a",
+      "http_status": 200
+    },
+    {
+      "signature": "902f00a1b092b8fbb422e491bb26bfbc1cec4ac12a5be1ad2199c8a7d44f0355",
+      "model": "gpt-4o-mini-tts",
+      "voice": "cedar",
+      "seconds": 43.65,
+      "request_id": "req_1179351c77fa44b3957b8124fd2bda2b",
+      "http_status": 200
+    }
+  ]
+}
