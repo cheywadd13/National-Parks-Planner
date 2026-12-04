@@ -1,0 +1,392 @@
+{
+  "columns": [
+    {
+      "table_name": "park_state",
+      "column_name": "park_code",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "park_state",
+      "column_name": "state_code",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "parks",
+      "column_name": "park_code",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "parks",
+      "column_name": "park_name",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "parks",
+      "column_name": "state",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "parks",
+      "column_name": "latitude",
+      "data_type": "double precision",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "parks",
+      "column_name": "longitude",
+      "data_type": "double precision",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "parks_entity",
+      "column_name": "park_code",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "parks_entity",
+      "column_name": "park_name",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "parks_entity",
+      "column_name": "latitude",
+      "data_type": "double precision",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "parks_entity",
+      "column_name": "longitude",
+      "data_type": "double precision",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "states",
+      "column_name": "state_code",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "visitation",
+      "column_name": "park_code",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "visitation",
+      "column_name": "year",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "visitation",
+      "column_name": "month",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "visitation",
+      "column_name": "recreation_visits",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "weather",
+      "column_name": "park_code",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "weather",
+      "column_name": "year",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "weather",
+      "column_name": "month",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "weather",
+      "column_name": "avg_temp_c",
+      "data_type": "double precision",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "weather",
+      "column_name": "total_precip_mm",
+      "data_type": "double precision",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "weather",
+      "column_name": "total_snowfall_cm",
+      "data_type": "double precision",
+      "is_nullable": "YES",
+      "column_default": null
+    }
+  ],
+  "constraints": [
+    {
+      "table_name": "park_state",
+      "conname": "park_state_park_code_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (park_code) REFERENCES parks_entity(park_code)"
+    },
+    {
+      "table_name": "park_state",
+      "conname": "park_state_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (park_code, state_code)"
+    },
+    {
+      "table_name": "park_state",
+      "conname": "park_state_state_code_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (state_code) REFERENCES states(state_code)"
+    },
+    {
+      "table_name": "parks_entity",
+      "conname": "park_latitude_valid",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((latitude >= ('-90'::integer)::double precision) AND (latitude <= (90)::double precision)))"
+    },
+    {
+      "table_name": "parks_entity",
+      "conname": "park_longitude_valid",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((longitude >= ('-180'::integer)::double precision) AND (longitude <= (180)::double precision)))"
+    },
+    {
+      "table_name": "parks_entity",
+      "conname": "park_name_nonempty",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((park_name IS NOT NULL) AND (btrim(park_name) <> ''::text)))"
+    },
+    {
+      "table_name": "parks_entity",
+      "conname": "parks_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (park_code)"
+    },
+    {
+      "table_name": "states",
+      "conname": "states_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (state_code)"
+    },
+    {
+      "table_name": "states",
+      "conname": "states_state_code_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((state_code)::text ~ '^[A-Z]{2}$'::text))"
+    },
+    {
+      "table_name": "visitation",
+      "conname": "visitation_count_valid",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK ((recreation_visits >= 0))"
+    },
+    {
+      "table_name": "visitation",
+      "conname": "visitation_month_valid",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((month >= 1) AND (month <= 12)))"
+    },
+    {
+      "table_name": "visitation",
+      "conname": "visitation_park_code_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (park_code) REFERENCES parks_entity(park_code)"
+    },
+    {
+      "table_name": "visitation",
+      "conname": "visitation_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (park_code, year, month)"
+    },
+    {
+      "table_name": "visitation",
+      "conname": "visitation_year_valid",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((year >= 1) AND (year <= 9999)))"
+    },
+    {
+      "table_name": "weather",
+      "conname": "weather_month_valid",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((month >= 1) AND (month <= 12)))"
+    },
+    {
+      "table_name": "weather",
+      "conname": "weather_park_code_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (park_code) REFERENCES parks_entity(park_code)"
+    },
+    {
+      "table_name": "weather",
+      "conname": "weather_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (park_code, year, month)"
+    },
+    {
+      "table_name": "weather",
+      "conname": "weather_precipitation_valid",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((total_precip_mm >= (0)::double precision) AND (total_precip_mm < 'Infinity'::double precision)))"
+    },
+    {
+      "table_name": "weather",
+      "conname": "weather_snowfall_valid",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((total_snowfall_cm >= (0)::double precision) AND (total_snowfall_cm < 'Infinity'::double precision)))"
+    },
+    {
+      "table_name": "weather",
+      "conname": "weather_temperature_finite",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((avg_temp_c > '-Infinity'::double precision) AND (avg_temp_c < 'Infinity'::double precision)))"
+    },
+    {
+      "table_name": "weather",
+      "conname": "weather_year_valid",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((year >= 1) AND (year <= 9999)))"
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "park_state",
+      "indexname": "park_state_pkey",
+      "indexdef": "CREATE UNIQUE INDEX park_state_pkey ON public.park_state USING btree (park_code, state_code)"
+    },
+    {
+      "tablename": "parks_entity",
+      "indexname": "parks_pkey",
+      "indexdef": "CREATE UNIQUE INDEX parks_pkey ON public.parks_entity USING btree (park_code)"
+    },
+    {
+      "tablename": "states",
+      "indexname": "states_pkey",
+      "indexdef": "CREATE UNIQUE INDEX states_pkey ON public.states USING btree (state_code)"
+    },
+    {
+      "tablename": "visitation",
+      "indexname": "visitation_pkey",
+      "indexdef": "CREATE UNIQUE INDEX visitation_pkey ON public.visitation USING btree (park_code, year, month)"
+    },
+    {
+      "tablename": "weather",
+      "indexname": "weather_pkey",
+      "indexdef": "CREATE UNIQUE INDEX weather_pkey ON public.weather USING btree (park_code, year, month)"
+    }
+  ],
+  "access": [
+    {
+      "table_name": "park_state",
+      "rls_enabled": false,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "parks",
+      "rls_enabled": false,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "parks_entity",
+      "rls_enabled": false,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "states",
+      "rls_enabled": false,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "visitation",
+      "rls_enabled": false,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "weather",
+      "rls_enabled": false,
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    }
+  ],
+  "session": [
+    {
+      "postgres_version": "17.11",
+      "transaction_read_only": "on",
+      "isolation": "repeatable read",
+      "snapshot_utc": "2026-12-04 17:05:30.697887+00:00"
+    }
+  ]
+}

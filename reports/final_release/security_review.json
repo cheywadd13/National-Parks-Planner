@@ -1,0 +1,7 @@
+{
+  "verified_utc": "2026-12-04T17:08:34.200394+00:00",
+  "working_files_scanned": 380,
+  "historical_blobs_scanned": 512,
+  "findings": [],
+  "scope": "Known active connection URI/password, API secret patterns, real configuration filenames, archive XML/text, reachable Git blobs; pattern scanning is not a guarantee against every secret format."
+}

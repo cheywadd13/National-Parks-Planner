@@ -1,0 +1,331 @@
+1
+00:00:00,000 --> 00:00:06,525
+Welcome to National Parks Explorer, my solo Databases for Data Science project. The application helps
+
+2
+00:00:06,525 --> 00:00:13,049
+a traveler decide where and when to visit using historical weather and recreation visitation. It
+
+3
+00:00:13,049 --> 00:00:19,574
+brings together a discovery map, official park guides, comparisons, and explainable seasonal recommendations. This is
+
+4
+00:00:19,574 --> 00:00:26,098
+a narrated walkthrough using actual application screenshots and saved live database results, rather than a
+
+5
+00:00:26,098 --> 00:00:32,623
+continuous screen recording. The evidence was verified on December fourth, twenty twenty-six. No predictive machine
+
+6
+00:00:32,623 --> 00:00:39,147
+learning or visitation forecasting is used.
+
+7
+00:00:41,147 --> 00:00:47,783
+The central database question is how to connect independent sources without duplicating metadata or multiplying
+
+8
+00:00:47,783 --> 00:00:54,420
+observations. A park has many weather months and many visitation months, but these sources can
+
+9
+00:00:54,420 --> 00:01:01,056
+have different coverage. PostgreSQL provides composite primary keys, foreign keys, transactions, ordered-set aggregates and window
+
+10
+00:01:01,056 --> 00:01:07,693
+functions. Supabase hosts that standard PostgreSQL database for the Python app. SQLite would simplify offline
+
+11
+00:01:07,693 --> 00:01:14,329
+use but complicate shared file distribution. A document database is useful for flexible source payloads,
+
+12
+00:01:14,329 --> 00:01:20,966
+while this project's serving workload benefits from relational integrity and exact joins. The separate five-database
+
+13
+00:01:20,966 --> 00:01:27,602
+comparison assignment was submitted earlier.
+
+14
+00:01:29,602 --> 00:01:36,518
+National Park Service metadata supplies park codes, names, state memberships and coordinates. NPS Visitor Use
+
+15
+00:01:36,518 --> 00:01:43,434
+Statistics provides monthly recreation visits. Open-Meteo supplies historical daily temperature, precipitation and snowfall at each
+
+16
+00:01:43,434 --> 00:01:50,349
+stored park coordinate. The application also retains official-source park descriptions, photographs and selected reviewed trails.
+
+17
+00:01:50,349 --> 00:01:57,265
+These guide records have source links, but they are not claimed to be a complete
+
+18
+00:01:57,265 --> 00:02:04,181
+trail database. Source formats, hashes, units and collection transformations are documented. The historical analysis spans
+
+19
+00:02:04,181 --> 00:02:11,097
+two thousand five through twenty twenty-five and uses sixty-three reporting records, including a combined Sequoia
+
+20
+00:02:11,097 --> 00:02:18,012
+and Kings Canyon record.
+
+21
+00:02:20,012 --> 00:02:25,989
+The approved final model has five serving tables. Parks entity stores one park reporting unit.
+
+22
+00:02:25,989 --> 00:02:31,965
+States and park state separate atomic state memberships instead of storing multiple states in one
+
+23
+00:02:31,965 --> 00:02:37,942
+field. Visitation and weather each use a composite park code, year and month primary key,
+
+24
+00:02:37,942 --> 00:02:43,919
+with a foreign key to the park entity. The entire monthly key determines each measurement.
+
+25
+00:02:43,919 --> 00:02:49,895
+The serving tables therefore meet third normal form under the documented business rules. A compatibility
+
+26
+00:02:49,895 --> 00:02:55,872
+view reconstructs the original parks columns for existing application queries. The migration preserved every original
+
+27
+00:02:55,872 --> 00:03:01,848
+park and historical value and was checked before commit.
+
+28
+00:03:03,848 --> 00:03:10,598
+The pipeline does more than copy an API response. It standardizes park codes, reshapes monthly
+
+29
+00:03:10,598 --> 00:03:17,347
+visitation reports, removes thousands separators, validates numeric domains, and reconciles source identities. Sequoia and Kings
+
+30
+00:03:17,347 --> 00:03:24,097
+Canyon visits are added by year and month to create the combined SEKI series. Weather
+
+31
+00:03:24,097 --> 00:03:30,846
+transformation averages daily mean temperature and sums precipitation and snow only when the full calendar
+
+32
+00:03:30,846 --> 00:03:37,595
+month is present with valid units and unique dates. Missing monthly observations remain missing. Raw
+
+33
+00:03:37,595 --> 00:03:44,345
+captures and manifests are content-addressed, so identical transformations reuse the same immutable staged run. Version
+
+34
+00:03:44,345 --> 00:03:51,094
+three also preserves parsed floating-point precision during replay.
+
+35
+00:03:53,094 --> 00:03:59,534
+The new loader defaults to a read-only change plan. Applying a load requires explicit approval.
+
+36
+00:03:59,534 --> 00:04:05,973
+It locks serving tables in a fixed order, rereads existing rows, and aborts if an
+
+37
+00:04:05,973 --> 00:04:12,412
+existing observation conflicts. It inserts only missing keys, in parent-before-child order, with bound parameters and
+
+38
+00:04:12,412 --> 00:04:18,852
+conflict handling. It never updates or deletes existing observations. We verified this on actual PostgreSQL
+
+39
+00:04:18,852 --> 00:04:25,291
+using approved temporary fixtures: the first run inserted three synthetic rows, the second inserted zero,
+
+40
+00:04:25,291 --> 00:04:31,731
+and a conflicting value was rejected. Those test transactions were rolled back. The normalized loader
+
+41
+00:04:31,731 --> 00:04:38,170
+path was tested separately as well.
+
+42
+00:04:40,170 --> 00:04:46,804
+In Data and methods, the Run live monthly SQL button executes a parameterized PostgreSQL query
+
+43
+00:04:46,804 --> 00:04:53,439
+immediately. Weather and visitation are aggregated independently before joining to twelve calendar months and park
+
+44
+00:04:53,439 --> 00:05:00,073
+metadata. This prevents the many-to-many fan-out that a park-code-only join would create. The result includes
+
+45
+00:05:00,073 --> 00:05:06,707
+mean temperature, mean monthly precipitation and snowfall totals, average monthly recreation visits, and independent observed-year
+
+46
+00:05:06,707 --> 00:05:13,342
+counts. It also expresses visitation relative to the park's peak monthly mean. The captured success
+
+47
+00:05:13,342 --> 00:05:19,976
+message and saved result files come from real Supabase queries. Normal app loading is read-only,
+
+48
+00:05:19,976 --> 00:05:26,610
+and there is no silent fallback to a partial CSV export.
+
+49
+00:05:28,610 --> 00:05:34,683
+Here is an actual example from Acadia. Across the selected historical period, average monthly recreation
+
+50
+00:05:34,683 --> 00:05:40,755
+visitation is approximately two hundred forty-six thousand nineteen, and mean temperature is seven point nine
+
+51
+00:05:40,755 --> 00:05:46,827
+degrees Celsius. At the default temperature preferences and weather-crowd balance, June ranks first with a
+
+52
+00:05:46,827 --> 00:05:52,900
+suitability score of seventy point one out of one hundred, using twenty-one paired years. These
+
+53
+00:05:52,900 --> 00:05:58,972
+values illustrate why a travel planner needs both weather and visitation: a comfortable month can
+
+54
+00:05:58,972 --> 00:06:05,044
+also be a busy one. They are historical summaries of park-wide entries, not a forecast
+
+55
+00:06:05,044 --> 00:06:11,116
+of tomorrow's weather or a measurement of traffic on one hiking trail.
+
+56
+00:06:13,116 --> 00:06:19,367
+Recommendations deliberately use monthly medians from years with all four inputs present, rather than the
+
+57
+00:06:19,367 --> 00:06:25,617
+arithmetic means in the SQL summary panel. A month needs at least three paired years
+
+58
+00:06:25,617 --> 00:06:31,867
+by default. Weather combines temperature comfort, precipitation and snowfall, while the crowd component ranks median
+
+59
+00:06:31,867 --> 00:06:38,117
+visits against other eligible months within the same park. Ties use average ranks. The default
+
+60
+00:06:38,117 --> 00:06:44,367
+final score uses sixty-five percent weather and thirty-five percent avoiding crowds, and users can change
+
+61
+00:06:44,367 --> 00:06:50,617
+that balance. These thresholds are transparent planning preferences, not calibrated probabilities or safety rules. The
+
+62
+00:06:50,617 --> 00:06:56,867
+SQL and Python implementations were independently reconciled.
+
+63
+00:06:58,867 --> 00:07:05,603
+The final test suite passed all seventy-four tests with no failures, errors or skips. It
+
+64
+00:07:05,603 --> 00:07:12,338
+included live Supabase checks, application regressions and the approved temporary loader tests. The post-migration audit
+
+65
+00:07:12,338 --> 00:07:19,073
+had thirty passes, two warnings and no failures. It checked duplicate keys, missing values, date
+
+66
+00:07:19,073 --> 00:07:25,808
+domains, foreign keys, join cardinality and independent aggregation results. All two hundred fifty-two combined SEKI
+
+67
+00:07:25,808 --> 00:07:32,543
+visitation months matched the retained Sequoia plus Kings Canyon source totals. The two warnings are
+
+68
+00:07:32,543 --> 00:07:39,278
+disclosed: thirteen source-aligned visitation months are absent, and an older partial weather export differs from
+
+69
+00:07:39,278 --> 00:07:46,013
+live data. Neither issue was hidden or replaced with invented values.
+
+70
+00:07:48,013 --> 00:07:55,159
+The code separates database access, ETL, analytics, recommendations and visualization. Streamlit coordinates the user interface,
+
+71
+00:07:55,159 --> 00:08:02,305
+Plotly renders charts, and PyDeck supplies the map. Cached live snapshots can be refreshed, and
+
+72
+00:08:02,305 --> 00:08:09,450
+connection failures show recovery guidance. A single weather point cannot represent every elevation in a
+
+73
+00:08:09,450 --> 00:08:16,596
+large park, monthly averages conceal daily extremes, and recreation visits are not unique visitors. Reviewed
+
+74
+00:08:16,596 --> 00:08:23,742
+trail coverage remains incomplete. The existing database login has broader underlying rights than a deployed
+
+75
+00:08:23,742 --> 00:08:30,887
+app needs; a dedicated select-only role is a future deployment improvement. The original complete daily
+
+76
+00:08:30,887 --> 00:08:38,033
+weather archive is unavailable, so the report does not claim full historical replay.
+
+77
+00:08:40,033 --> 00:08:47,199
+National Parks Explorer demonstrates how a relational database turns multiple public sources into useful derived
+
+78
+00:08:47,199 --> 00:08:54,365
+information. The final schema represents the relationships, the pipeline transforms and validates data, the queries
+
+79
+00:08:54,365 --> 00:09:01,530
+answer substantive questions, and the application makes the results interactive. The repository includes secure setup
+
+80
+00:09:01,530 --> 00:09:08,696
+instructions, the final report, entity-relationship diagram, SQL, ETL documentation, and verification evidence. This walkthrough uses
+
+81
+00:09:08,696 --> 00:09:15,862
+a synthetic Windows narration voice and actual screenshots or data visualizations, with source credits retained.
+
+82
+00:09:15,862 --> 00:09:23,027
+It is not a continuous live recording. Thank you for reviewing my project. The application
+
+83
+00:09:23,027 --> 00:09:30,193
+can also be run locally for an interactive demonstration.

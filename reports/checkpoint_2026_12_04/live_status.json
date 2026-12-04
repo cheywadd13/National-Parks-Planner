@@ -1,0 +1,8 @@
+{
+  "checked_date": "2026-12-04",
+  "live_status": "blocked",
+  "error": "Supabase pooler ENOTFOUND: tenant/user not found",
+  "writes_attempted": 0,
+  "fresh_catalog_verified": false,
+  "fresh_aggregation_verified": false
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "title": "Where. What. When.",
+    "eyebrow": "NATIONAL PARKS EXPLORER",
+    "asset": "guide",
+    "points": [
+      "A useful travel question",
+      "Historical evidence, transparent choices",
+      "Waddell | Databases for Data Science"
+    ],
+    "narration": "Welcome to National Parks Explorer, my solo Databases for Data Science project. The application helps a traveler decide where and when to visit using historical weather and recreation visitation. It brings together a discovery map, official park guides, comparisons, and explainable seasonal recommendations. This is a narrated walkthrough using actual application screenshots and saved live database results, rather than a continuous screen recording. The evidence was verified on December fourth, twenty twenty-six. No predictive machine learning or visitation forecasting is used."
+  },
+  {
+    "title": "A relational problem",
+    "eyebrow": "DATABASE SELECTION",
+    "asset": "selection",
+    "points": [
+      "Stable park identifiers",
+      "Independent monthly facts",
+      "Keys, integrity and useful joins"
+    ],
+    "narration": "The central database question is how to connect independent sources without duplicating metadata or multiplying observations. A park has many weather months and many visitation months, but these sources can have different coverage. PostgreSQL provides composite primary keys, foreign keys, transactions, ordered-set aggregates and window functions. Supabase hosts that standard PostgreSQL database for the Python app. SQLite would simplify offline use but complicate shared file distribution. A document database is useful for flexible source payloads, while this project's serving workload benefits from relational integrity and exact joins. The separate five-database comparison assignment was submitted earlier."
+  },
+  {
+    "title": "Three sources. One model.",
+    "eyebrow": "DATA ACQUISITION",
+    "asset": "sources",
+    "points": [
+      "NPS park metadata",
+      "NPS monthly recreation visits",
+      "Open-Meteo historical weather"
+    ],
+    "narration": "National Park Service metadata supplies park codes, names, state memberships and coordinates. NPS Visitor Use Statistics provides monthly recreation visits. Open-Meteo supplies historical daily temperature, precipitation and snowfall at each stored park coordinate. The application also retains official-source park descriptions, photographs and selected reviewed trails. These guide records have source links, but they are not claimed to be a complete trail database. Source formats, hashes, units and collection transformations are documented. The historical analysis spans two thousand five through twenty twenty-five and uses sixty-three reporting records, including a combined Sequoia and Kings Canyon record."
+  },
+  {
+    "title": "Normalize the relationships",
+    "eyebrow": "THIRD NORMAL FORM",
+    "asset": "erd",
+    "points": [
+      "5 serving tables",
+      "67 atomic state memberships",
+      "Compatibility view preserves the app"
+    ],
+    "narration": "The approved final model has five serving tables. Parks entity stores one park reporting unit. States and park state separate atomic state memberships instead of storing multiple states in one field. Visitation and weather each use a composite park code, year and month primary key, with a foreign key to the park entity. The entire monthly key determines each measurement. The serving tables therefore meet third normal form under the documented business rules. A compatibility view reconstructs the original parks columns for existing application queries. The migration preserved every original park and historical value and was checked before commit."
+  },
+  {
+    "title": "Engineer before loading",
+    "eyebrow": "ETL TRANSFORMATIONS",
+    "asset": "etl",
+    "points": [
+      "Standardize and validate",
+      "Aggregate only complete months",
+      "Capture immutable source evidence"
+    ],
+    "narration": "The pipeline does more than copy an API response. It standardizes park codes, reshapes monthly visitation reports, removes thousands separators, validates numeric domains, and reconciles source identities. Sequoia and Kings Canyon visits are added by year and month to create the combined SEKI series. Weather transformation averages daily mean temperature and sums precipitation and snow only when the full calendar month is present with valid units and unique dates. Missing monthly observations remain missing. Raw captures and manifests are content-addressed, so identical transformations reuse the same immutable staged run. Version three also preserves parsed floating-point precision during replay."
+  },
+  {
+    "title": "Repeat runs without damage",
+    "eyebrow": "TRANSACTIONAL LOADING",
+    "asset": "loader",
+    "points": [
+      "Default: read-only change plan",
+      "New keys only; conflicts abort",
+      "First run: 3 rows. Repeat: 0."
+    ],
+    "narration": "The new loader defaults to a read-only change plan. Applying a load requires explicit approval. It locks serving tables in a fixed order, rereads existing rows, and aborts if an existing observation conflicts. It inserts only missing keys, in parent-before-child order, with bound parameters and conflict handling. It never updates or deletes existing observations. We verified this on actual PostgreSQL using approved temporary fixtures: the first run inserted three synthetic rows, the second inserted zero, and a conflicting value was rejected. Those test transactions were rolled back. The normalized loader path was tested separately as well."
+  },
+  {
+    "title": "SQL that answers a question",
+    "eyebrow": "LIVE DERIVED RESULTS",
+    "asset": "sql",
+    "points": [
+      "Group each fact independently",
+      "Join to all twelve months",
+      "Show means and support counts"
+    ],
+    "narration": "In Data and methods, the Run live monthly SQL button executes a parameterized PostgreSQL query immediately. Weather and visitation are aggregated independently before joining to twelve calendar months and park metadata. This prevents the many-to-many fan-out that a park-code-only join would create. The result includes mean temperature, mean monthly precipitation and snowfall totals, average monthly recreation visits, and independent observed-year counts. It also expresses visitation relative to the park's peak monthly mean. The captured success message and saved result files come from real Supabase queries. Normal app loading is read-only, and there is no silent fallback to a partial CSV export."
+  },
+  {
+    "title": "The seasonal tradeoff",
+    "eyebrow": "ACTUAL ACADIA DATA",
+    "asset": "seasonality",
+    "points": [
+      "2005\u20132025 | 252 paired months",
+      "246,019 mean monthly visits",
+      "June: 70.1 / 100 at defaults"
+    ],
+    "narration": "Here is an actual example from Acadia. Across the selected historical period, average monthly recreation visitation is approximately two hundred forty-six thousand nineteen, and mean temperature is seven point nine degrees Celsius. At the default temperature preferences and weather-crowd balance, June ranks first with a suitability score of seventy point one out of one hundred, using twenty-one paired years. These values illustrate why a travel planner needs both weather and visitation: a comfortable month can also be a busy one. They are historical summaries of park-wide entries, not a forecast of tomorrow's weather or a measurement of traffic on one hiking trail."
+  },
+  {
+    "title": "Explain the recommendation",
+    "eyebrow": "DERIVED INFORMATION",
+    "asset": "ranking",
+    "points": [
+      "Paired-year monthly medians",
+      "Weather: temperature, rain, snow",
+      "65% weather / 35% quieter seasons"
+    ],
+    "narration": "Recommendations deliberately use monthly medians from years with all four inputs present, rather than the arithmetic means in the SQL summary panel. A month needs at least three paired years by default. Weather combines temperature comfort, precipitation and snowfall, while the crowd component ranks median visits against other eligible months within the same park. Ties use average ranks. The default final score uses sixty-five percent weather and thirty-five percent avoiding crowds, and users can change that balance. These thresholds are transparent planning preferences, not calibrated probabilities or safety rules. The SQL and Python implementations were independently reconciled."
+  },
+  {
+    "title": "Validate the evidence",
+    "eyebrow": "DATA QUALITY AND ACCURACY",
+    "asset": "quality",
+    "points": [
+      "74 tests passed | no skips",
+      "30 audit passes | 2 known warnings",
+      "252 SEKI totals reconciled"
+    ],
+    "narration": "The final test suite passed all seventy-four tests with no failures, errors or skips. It included live Supabase checks, application regressions and the approved temporary loader tests. The post-migration audit had thirty passes, two warnings and no failures. It checked duplicate keys, missing values, date domains, foreign keys, join cardinality and independent aggregation results. All two hundred fifty-two combined SEKI visitation months matched the retained Sequoia plus Kings Canyon source totals. The two warnings are disclosed: thirteen source-aligned visitation months are absent, and an older partial weather export differs from live data. Neither issue was hidden or replaced with invented values."
+  },
+  {
+    "title": "Useful, with honest limits",
+    "eyebrow": "ARCHITECTURE AND TRADEOFFS",
+    "asset": "architecture",
+    "points": [
+      "Modular Python + read-only SQL",
+      "One weather point per reporting unit",
+      "Coverage and uncertainty stay visible"
+    ],
+    "narration": "The code separates database access, ETL, analytics, recommendations and visualization. Streamlit coordinates the user interface, Plotly renders charts, and PyDeck supplies the map. Cached live snapshots can be refreshed, and connection failures show recovery guidance. A single weather point cannot represent every elevation in a large park, monthly averages conceal daily extremes, and recreation visits are not unique visitors. Reviewed trail coverage remains incomplete. The existing database login has broader underlying rights than a deployed app needs; a dedicated select-only role is a future deployment improvement. The original complete daily weather archive is unavailable, so the report does not claim full historical replay."
+  },
+  {
+    "title": "From data to a decision",
+    "eyebrow": "CONCLUSION AND REPRODUCIBILITY",
+    "asset": "end",
+    "points": [
+      "Discover \u2192 compare \u2192 choose a season",
+      "Report, SQL, ERD and tests included",
+      "Repository: cheywadd13 / National-Parks-Planner"
+    ],
+    "narration": "National Parks Explorer demonstrates how a relational database turns multiple public sources into useful derived information. The final schema represents the relationships, the pipeline transforms and validates data, the queries answer substantive questions, and the application makes the results interactive. The repository includes secure setup instructions, the final report, entity-relationship diagram, SQL, ETL documentation, and verification evidence. This walkthrough uses a synthetic Windows narration voice and actual screenshots or data visualizations, with source credits retained. It is not a continuous live recording. Thank you for reviewing my project. The application can also be run locally for an interactive demonstration."
+  }
+]

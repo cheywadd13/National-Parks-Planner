@@ -1,3 +1,5 @@
+> Historical November schema review. The approved December 4 migration resolves the state-membership gap; see [final schema](final_schema.md).
+
 # Relational design review
 
 ## Catalog evidence

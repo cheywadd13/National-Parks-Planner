@@ -1,0 +1,32 @@
+{
+  "acadia_mean_monthly_visits": 246018.97222222222,
+  "acadia_mean_temp_c": 7.86039081384624,
+  "acadia_correlations": [
+    {
+      "metric": "avg_temp_c",
+      "paired_months": 252,
+      "spearman": 0.9590086550159344,
+      "anomaly_pairs": 252,
+      "anomaly_spearman": 0.47511037632088277
+    },
+    {
+      "metric": "total_precip_mm",
+      "paired_months": 252,
+      "spearman": -0.1339402564094345,
+      "anomaly_pairs": 252,
+      "anomaly_spearman": -0.03512809394537609
+    },
+    {
+      "metric": "total_snowfall_cm",
+      "paired_months": 252,
+      "spearman": -0.8817291726597561,
+      "anomaly_pairs": 252,
+      "anomaly_spearman": -0.12754925676984108
+    }
+  ],
+  "acadia_top_month": {
+    "month": 6,
+    "score": 70.14729772727274,
+    "years": 21
+  }
+}

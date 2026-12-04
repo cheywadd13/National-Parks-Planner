@@ -2,6 +2,8 @@
 
 ## When should you visit, and what can you do there?
 
+**Final database submission:** start with [SUBMISSION.md](SUBMISSION.md) and [FinalProjDB4DSWaddell.pdf](docs/FinalProjDB4DSWaddell.pdf).
+
 A forest-themed Streamlit travel planner combining historical weather, recreation visitation, official park guides, reviewed hikes, and an optional API-powered travel assistant. Project for **Databases for Data Science** and **Programming for Data Science**. AI-assisted development is disclosed in the reports.
 
 ![Actual park guide](docs/screenshots/park-guide.jpg)
@@ -19,6 +21,14 @@ A forest-themed Streamlit travel planner combining historical weather, recreatio
 **Coverage:** 63 park reporting records, 2005–2025; 15,876 weather park-months and 15,863 visitation park-months. There are 13 missing visitation months, retained as gaps. This is not a claim of 63 distinct officially designated National Parks. The reviewed trail catalog has **17 routes across six park codes**, not comprehensive nationwide trail coverage.
 
 ## Quick start
+
+**December 4 database checkpoint:** see [current verification status and demo instructions](docs/database_checkpoint.md).
+The final December 4 release passed all 74 tests, including live database checks
+and approved rollback-only loader tests. The approved 3NF migration preserved every
+original park, visitation and weather value. The read-only audit had 30 passes, two documented
+warnings and zero failures. Data & methods now offers
+a parameterized SQL monthly-results panel; it never substitutes CSV data.
+On Windows, `Start Planner.cmd` launches the app after dependency and secret setup.
 
 Use Python 3.11. From the repository root:
 
@@ -72,7 +82,7 @@ NPS metadata / visitation + Open-Meteo
 | ETL | `src/etl/`: archived API acquisition, source transformations, idempotent staging and change plans |
 | Database evidence | `sql/01`–`09`, `docs/schema_review.md`, `docs/erd.svg`, `reports/`: queries, schema and reconciliation |
 
-The PostgreSQL tables are `parks` (primary key `park_code`) and `weather`/`visitation` (composite primary keys `park_code, year, month`, foreign keys to parks). The schema review documents normalization strengths and the multi-state membership tradeoff; proposed normalization is **not** applied to the live database. Reviewed trails are a local JSON catalog linked by park code, not a table claimed to exist in Supabase.
+The live serving tables are `parks_entity`, `states`, `park_state`, `weather`, and `visitation`. Atomic state memberships resolve the earlier normalization gap. The `parks` compatibility view reconstructs the original display columns, preserving existing queries. Monthly facts retain composite keys and park foreign keys. See [final schema](docs/final_schema.md). Reviewed trails are a local JSON catalog linked by park code, not a table claimed to exist in Supabase.
 
 ## Data sources and reproducibility
 
@@ -89,11 +99,11 @@ Run the reusable ETL without database writes:
 python -m src.etl.pipeline --metadata metadata.csv --visitation visitation.csv --weather-monthly monthly_weather.csv --output staging
 ```
 
-Optional `--compare-live` reads the database and reports a change plan. It does not load records. No live schema or data changes are authorized by release preparation.
+Optional `--compare-live` reads the database and reports a change plan. It does not load records. The separate [insert-only loader](docs/etl_loading.md) defaults to a read-only plan; applying a load requires explicit owner approval. The schema migrations under `sql/migrations/` were separately approved and applied December 4; do not rerun them on an already migrated database.
 
 ## Recommendations and EDA
 
-Monthly historical summaries use paired available observations and displayed year/sample counts. Suitability combines temperature comfort, precipitation, snowfall, and relative within-park crowd measures. User-adjustable weights express preferences, not probabilities. See `src/recommendations.py` and [project report](docs/project_report.pdf) for the exact implementation and limitations.
+Monthly historical summaries use paired available observations and displayed year/sample counts. Suitability combines temperature comfort, precipitation, snowfall, and relative within-park crowd measures. User-adjustable weights express preferences, not probabilities. See `src/recommendations.py` and [final project report](docs/FinalProjDB4DSWaddell.pdf) for the exact implementation and limitations.
 
 Missing observations are not filled with zero. Seasonal Tukey 1.5-IQR flags require at least eight observations and a positive IQR within park/calendar month. Default summaries retain flagged observations; sensitivity summaries expose their effect. Correlation is descriptive and is shown before and after month demeaning.
 
@@ -117,13 +127,14 @@ Activity and park-evidence fallbacks are explicitly labeled if API interpretatio
 python -m unittest discover -s tests -v
 ```
 
-The **November 24 complete release run passed 62 tests, zero failures, errors or skips**, including read-only live Supabase tests and local UI regressions. See `reports/conversation_tests.json` for the current run; `reports/final_release_tests.json` retains the earlier baseline and application code hashes. Enable `RUN_LIVE_DB_TESTS=1` and `DATABASE_URL` for live checks. Set `PARKS_CSV_DIR` to retained exports for the opt-in UI checks; both local exports and a live connection were available during the full release run. Without these settings, integration checks skip explicitly. CI runs the credential-free subset and must not be described as the full live release check.
+The **December 4 final release passed 74 tests, zero failures, errors or skips**, including live Supabase checks and approved temporary-table loader checks. See `reports/final_release/tests.json`. November reports retain historical development evidence. Enable `RUN_LIVE_DB_TESTS=1` and `DATABASE_URL` for live checks. Set `PARKS_CSV_DIR` to retained exports for the opt-in UI checks; both local exports and a live connection were available during the full release run. Without these settings, integration checks skip explicitly. CI runs the credential-free subset and must not be described as the full live release check.
 
-Feature verification includes every navigation page, filters and units, activity-filter recovery, recommendation edge cases, assistant follow-ups, query scope and compound intents, trail relationships, missing information, and source/query parity. Map rendering and external live services also depend on browser/network availability; native browser automation was unavailable for a fresh final screenshot pass. Retained screenshots are actual app captures.
+Feature verification includes every navigation page, filters and units, activity-filter recovery, recommendation edge cases, assistant follow-ups, query scope and compound intents, trail relationships, missing information, and source/query parity. Map rendering and external live services also depend on browser/network availability; final live SQL behavior was checked in the browser. Retained screenshots are actual app captures.
 
 ## Reports and presentation
 
-- [Database project report](docs/project_report.pdf), [database rubric checklist](docs/rubric_checklist.md), [ER diagram](docs/erd.svg), [advanced SQL](sql/)
+- [Database narrated walkthrough (MP4)](presentations/FinalProjDB4DSWaddell_Walkthrough.mp4), [video credits/captions](presentations/Database_Walkthrough_README.md)
+- [Final database report](docs/FinalProjDB4DSWaddell.pdf), [submission guide](SUBMISSION.md), [database video script](docs/database_video_script.md), [database rubric checklist](docs/rubric_checklist.md), [ER diagram](docs/erd.svg), [advanced SQL](sql/)
 - [Programming report — 3 pages](docs/programming_report.pdf), [Programming checklist](docs/programming_checklist.md), [live demo plan](docs/programming_demo.md)
 - [Programming final PowerPoint](presentations/National_Parks_Programming_Final.pptx): 12 editable slides, speaker notes, actual screenshots, native EDA charts and credits; approximately 13 minutes including demo
 - [Release readiness review](docs/release_readiness.md), [publication guide](docs/publish_github.md)
@@ -132,7 +143,7 @@ Feature verification includes every navigation page, filters and units, activity
 
 Historical monthly means are not current conditions, forecasts, or safety guidance. Park-wide recreation visits are not unique visitors or trail traffic. Weather represents one geographic point. `SEKI` combines Sequoia and Kings Canyon visitation but uses one weather point. Activity listings and trail coverage are incomplete; difficulty wording follows the official source. Check official pages for current access and permits.
 
-Private repository: https://github.com/cheywadd13/National-Parks-Planner. Streamlit Community Cloud deployment is not yet completed. The app works locally; no hosted URL is claimed. After approved publication, configure `app.py` as the Cloud entry point and enter credentials in Cloud's secure secrets settings, never in the repository. Do not expose the student project's database owner credential in a public deployment; provision a SELECT-only credential first. Predictive ML, visitation forecasting, and itinerary generation are not implemented.
+Repository: https://github.com/cheywadd13/National-Parks-Planner (made public by the owner). Streamlit Community Cloud deployment is not yet completed. The app works locally; no hosted URL is claimed. After approved publication, configure `app.py` as the Cloud entry point and enter credentials in Cloud's secure secrets settings, never in the repository. Do not expose the student project's database owner credential in a public deployment; provision a SELECT-only credential first. Predictive ML, visitation forecasting, and itinerary generation are not implemented.
 
 ## Attribution
 
@@ -146,4 +157,4 @@ Activity-discovery questions now return verified NPS park options for climbing, 
 
 The original local development commits are retained in a Git bundle included with the submission. If the connected GitHub API is used to import development phases, their GitHub timestamps reflect the actual import date; original commit IDs, dates and messages remain in the local bundle. No teammate activity or semester-long commit history is fabricated.
 
-Live conversational verification: both camping discovery and a combined Zion weather/crowd/hiking question completed through real planning and explanation API calls. See `reports/conversation_live_verification.json`. Source code and documentation are published privately; hosting remains a separate step.
+Live conversational verification: both camping discovery and a combined Zion weather/crowd/hiking question completed through real planning and explanation API calls. See `reports/conversation_live_verification.json`. That earlier conversational release is on GitHub; the December database release is prepared locally pending approval to upload. Hosting remains a separate step.

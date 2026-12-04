@@ -1,0 +1,10 @@
+{
+  "run": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "public_table_writes": 0,
+  "temporary_test_rows_inserted": 3,
+  "transaction_rolled_back": true,
+  "owner_approved": true
+}

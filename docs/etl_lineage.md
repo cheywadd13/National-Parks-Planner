@@ -1,3 +1,5 @@
+> The original source review below is retained. The new approved insert-only loader and its PostgreSQL tests are documented in [ETL loading](etl_loading.md). Staging itself remains read-only with respect to the database.
+
 # ETL lineage and reproducibility
 
 ## Reviewed source artifacts

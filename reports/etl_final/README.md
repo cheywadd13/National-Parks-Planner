@@ -1,0 +1,1 @@
+Final content-addressed staging evidence, relocated here to keep Windows extraction paths short. The raw bytes, run IDs and manifests are unchanged. Duplicate checkpoint staging captures were omitted; the earlier reports/etl_staging archive remains retained.

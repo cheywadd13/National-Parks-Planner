@@ -1,3 +1,5 @@
+> Historical November report retained for provenance. Use [the final December report](FinalProjDB4DSWaddell.md) for submission.
+
 # National Parks Explorer
 ## A relational data platform for historical travel planning
 

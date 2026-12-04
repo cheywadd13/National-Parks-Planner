@@ -1,0 +1,19 @@
+{
+  "parks": 63,
+  "weather": 15876,
+  "visitation": 15863,
+  "state_memberships": 67,
+  "states": 32,
+  "all_source_rows_equal": true,
+  "sql_ranking_rows": 756,
+  "sql_monthly_rows": 12,
+  "committed": true,
+  "owner_approved": true,
+  "verified_utc": "2026-12-04T16:47:33.473210+00:00",
+  "historical_records_updated_or_deleted": 0,
+  "backup_sha256": {
+    "approved_backup_parks.csv": "38d4e7e399aae84e5f8fc7b6222a2c44273b304ecc391247a9ad72b2478f3cb5",
+    "approved_backup_visitation.csv": "57ed6fabae134889018c2507b9cb1ae966c002769d0aace3b2b9093597e82a7d",
+    "approved_backup_weather.csv": "a2741923d543a756da553d3492ecfb5b9ddbe54d552ab2ab8b504a965d194370"
+  }
+}

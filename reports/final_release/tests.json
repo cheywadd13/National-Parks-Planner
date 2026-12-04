@@ -1,0 +1,12 @@
+{
+  "run": 74,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "verified_utc": "2026-12-04T17:06:53.224985+00:00",
+  "historical_records_updated_or_deleted": 0,
+  "approved_schema_migration": true,
+  "temporary_loader_tests": true,
+  "live_supabase_tests": true,
+  "provider_tests": "mocked; no new provider calls in this checkpoint"
+}

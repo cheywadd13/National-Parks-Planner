@@ -1,0 +1,10 @@
+{
+  "parks_before": 63,
+  "parks_after": 63,
+  "state_memberships": 67,
+  "state_codes": 32,
+  "lossless_membership_roundtrip": true,
+  "visitation_rows_unchanged": 15863,
+  "weather_rows_unchanged": 15876,
+  "migration_executed": false
+}

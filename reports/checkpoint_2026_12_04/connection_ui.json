@@ -1,0 +1,11 @@
+{
+  "unhandled_errors": 0,
+  "displayed_errors": [
+    "Could not load the data (OperationalError)."
+  ],
+  "guidance": [
+    "Check that your Supabase project is active (restore it if paused), then verify DATABASE_URL against its current PostgreSQL connection settings. Keep credentials in environment variables or .streamlit/secrets.toml. This app does not silently fall back to CSV files."
+  ],
+  "retry_available": true,
+  "csv_fallback": false
+}

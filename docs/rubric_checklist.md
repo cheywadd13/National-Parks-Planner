@@ -1,31 +1,33 @@
-# Rubric requirements and evidence checklist
+# Final database rubric checklist - December 4, 2026
 
-The weights below are the supplied rubric weights. No numerical grade is
-estimated because the instructor's detailed performance descriptors and
-grading decisions are unavailable.
+No grade is predicted. The supplied full rubric is the assessment reference.
+Final evidence supersedes the retained November snapshot documents.
 
-| Weight | Requirement | Evidence in repository | Current status | Recommended improvement |
-| --- | --- | --- | --- | --- |
-| 30% | Key-based relational design | reports/catalog.json; docs/current_schema.mmd; docs/schema_review.md | Verified PKs, FKs and indexes | Add approved domain constraints |
-| 30% | Third normal form | docs/schema_review.md; docs/proposed_normalization.mmd | Monthly relations meet intended 3NF; multi-state membership remains a normalization gap | Approve park_state decomposition before claiming complete strict 3NF |
-| 30% | Professional ERD and tradeoffs | docs/erd.svg; current_schema.mmd; schema_review.md | Complete for the current live schema | Implement proposed relationships only after approval |
-| 30% | Joins, aggregations, CTEs, windows, calculations | sql/01 through sql/08; sql/README.md | Eight queries executed and preserved | Use selected query results in the presentation/demo |
-| 30% | Query performance and access design | reports/query_plans.json; reports/catalog.json | One representative plan recorded; existing PK indexes documented | Benchmark deployment workload; approve dedicated SELECT role |
-| 25% | Multi-source acquisition and lineage | docs/etl_lineage.md; src/etl/extract.py; reports/audit_results.json source hashes | Original scripts reviewed; HTTP capture functions implemented | Retain raw acquisition payloads for every future ingestion |
-| 25% | Cleaning, mapping, aggregation and integration | src/etl/transform.py; tests/test_etl.py | Strict transformations tested | Review any rejected records before loading |
-| 25% | Repeatable and idempotent processing | src/etl/pipeline.py; reports/etl_staging; etl_change_plan.json | Identical staging reruns verified; no DB write path | Owner-approved transactional loader is a future task if needed |
-| 25% | Historical weather reproducibility | reports/weather_validation | Fresh ACAD 2025 daily aggregation matches all 12 stored months | Original full daily archive unavailable; collect immutable future snapshots |
-| 20% | Duplicate, null, domain and FK validation | src/audit.py; reports/data_quality_report.md; audit_results.json | All observed duplicate/null/domain/FK checks pass | Add persistence-layer domain enforcement after approval |
-| 20% | Date grid and join cardinality | reports/06_coverage_gaps.csv; coverage_by_park.csv | Complete weather; 13 visitation gaps documented and source-aligned | Preserve gaps unless an authoritative corrected source is obtained |
-| 20% | SEKI accuracy | reports/08_seki_reconciliation.csv | 252 of 252 component sums match | Retain components and dated identity mapping |
-| 20% | Correct derived scores, statistics and filters | reports/audit_results.json; tests/test_database_evidence.py | SQL/Python reconciliation plus unit and live application checks | Explain preference thresholds and denominators during presentation |
-| 15% | Useful live application | app.py; src/database.py; tests/test_app.py | Phase 1 map, filters, ranking, charts, comparison and EDA preserved; live mode verified | Use live source status and refresh for demonstrations |
-| 15% | Professional visual presentation | app.py; credited cover photo; docs/erd.svg; docs/project_report.pdf | Existing interface preserved; report and ERD added | Capture final presentation screenshots if needed |
-| 5% | Database research and selection | docs/project_report.md and PDF, references | PostgreSQL/Supabase rationale and alternatives documented | Tailor discussion to instructor's preferred comparison depth |
-| 5% | Written explanation | docs/project_report.md and PDF; schema, SQL and ETL guides | Complete narrative and reproducible commands | Add student name/course details before submission |
+| Weight | Requirement | Evidence | Status / limitation |
+|---|---|---|---|
+| 30% | Relational 3NF and relationships | final_schema.md; current_schema.mmd; erd.svg; final catalog | Approved decomposition applied: five serving tables; state list only in display view |
+| 30% | PKs, FKs, constraints, indexes | reports/final_release/audit/catalog.json; sql/migrations/ | Live catalog captured; validated domain checks and key indexes |
+| 30% | Substantive joins, grouping, CTEs, windows | sql/01-10; SQL README; final audit result CSVs | Executed; tie-aware ranks, expected grid, seasonal shares and LAG |
+| 30% | Performance/design tradeoffs | query_plans.json; final_schema.md; final report | Representative EXPLAIN ANALYZE retained; no claim of exhaustive benchmarking |
+| 25% | At least two meaningful sources | NPS metadata/visitation + Open-Meteo; etl_lineage.md | Integrated by canonical park and month keys |
+| 25% | Meaningful transformations | src/etl/transform.py; test_etl.py | Reshape, parsing, identity mapping, SEKI sums, complete-month aggregation |
+| 25% | Repeatable extraction/staging/loading | pipeline.py; load.py; etl_loading.md; test_loader.py | Immutable staging; insert-only transactional loader; initial/repeat/conflict checks executed on PostgreSQL temporary fixtures |
+| 25% | Raw provenance and historical reproducibility | manifests, raw hashes, original script review | Future capture reproducible; original full daily archive unavailable; partial weather export cannot recreate full live history |
+| 20% | Correct derived results | final audit; test_database_evidence.py; test_monthly_sql.py | SQL/Python means, recommendation scores and counts reconcile |
+| 20% | Duplicates, nulls, dates, FKs, join cardinality | reports/final_release/audit/data_quality_report.md | 30 PASS, 2 WARN, 0 FAIL; source-aligned gaps and old-export differences disclosed |
+| 20% | SEKI reconciliation | final audit/08_seki_reconciliation.csv | 252 component totals match; single weather point disclosed |
+| 15% | Useful polished live application | app.py; map/profiles/charts/rankings/compare/EDA; final screenshot | Live Supabase and SQL panel verified; explicit CSV mode; error recovery |
+| 5% | Five-database comparison assignment | Separate student submission | Student reports already submitted; Canvas not independently verified |
+| 5% | Written explanation and alternatives | FinalProjDB4DSWaddell.md/.pdf; schema/ETL/SQL docs | Final report includes architecture, methodology, findings and limitations |
+| Submission | One final project URL by December 11 | SUBMISSION.md; README; repository | Final release prepared locally; upload requires final owner approval |
+| Presentation | Video URL by December 8 for chosen video route | database_video_script.md | Narrated 9:33 evidence walkthrough and script prepared; review, link access and Canvas submission remain student actions |
+| Administration | Earlier milestones/check-ins/group acknowledgment | Course portal | Student reports earlier assignments submitted; not verified here |
 
-## Approval-dependent work
+## Verification boundary
 
-Live schema normalization, CHECK and NOT NULL changes, privileges/RLS changes,
-and any database loading require owner approval. Current artifacts contain
-recommendations and read-only evidence. Forecasting remains outside this work.
+Final suite: 74 tests passed, zero failures/errors/skips. Live Supabase checks
+ran; loader writes were approved, synthetic and rolled back. The separately
+approved migration preserved all source observations. Provider tests in this
+run used mocks; no new LLM-call claim is made. A dedicated SELECT-only app login
+and Cloud deployment are future deployment improvements, not rubric prerequisites
+for the guide's permitted locally runnable Python application.

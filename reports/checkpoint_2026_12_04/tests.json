@@ -1,0 +1,11 @@
+{
+  "run": 65,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 3,
+  "verified_utc": "2026-12-04T16:27:42.454319+00:00",
+  "database_writes": 0,
+  "live_supabase_tests": false,
+  "provider_tests": "mocked; no new provider API calls in this checkpoint",
+  "passed": 62
+}

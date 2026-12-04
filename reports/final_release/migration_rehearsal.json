@@ -1,0 +1,17 @@
+{
+  "parks": 63,
+  "weather": 15876,
+  "visitation": 15863,
+  "state_memberships": 67,
+  "states": 32,
+  "all_source_rows_equal": true,
+  "sql_ranking_rows": 756,
+  "sql_monthly_rows": 12,
+  "normalized_loader_rerun_inserted": {
+    "parks": 0,
+    "visitation": 0,
+    "weather": 0
+  },
+  "rolled_back": true,
+  "public_records_modified": 0
+}
